@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Histórias · rede de contos e curtas</title>
+<meta name="description" content="Rede social de contos, curtas e posts. Os vídeos são criados com IA e identificados como tal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <a class="logo" href="#/" aria-label="Histórias, página inicial">📖 <span>Histórias</span></a>
+  <button id="btnConta" class="conta" type="button" aria-haspopup="dialog"></button>
+</header>
+
+<main id="app" tabindex="-1">
+  <p id="carregar" class="vazio">A abrir a base de dados…</p>
+</main>
+
+<button id="btnPublicar" class="fab" type="button" aria-label="Publicar" title="Publicar" hidden>＋</button>
+
+<footer class="rodape">
+  Projeto de portefólio. Todos os perfis e conteúdos são fictícios.
+  Os vídeos são criados com IA e identificados como tal.
+  <button id="btnReiniciar" class="link" type="button">Repor dados de demonstração</button>
+</footer>
+
+<div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+<!-- Escolher / criar perfil -->
+<dialog id="dlgConta" aria-labelledby="tituloConta">
+  <form method="dialog" class="fechar"><button aria-label="Fechar">✕</button></form>
+  <h2 id="tituloConta">Escolher perfil</h2>
+  <p class="mut">Demonstração: não há palavras-passe. Isto é apenas um seletor de perfil guardado neste browser.</p>
+  <ul id="listaPerfis" class="perfis"></ul>
+  <button id="btnSair" type="button" class="sec" hidden>Sair do perfil</button>
+  <hr>
+  <h3>Criar um perfil novo</h3>
+  <form id="formPerfil" class="form">
+    <label>Nome de utilizador
+      <input name="username" required minlength="3" maxlength="20" pattern="[a-z0-9_]{3,20}" autocomplete="off"
+             title="3 a 20 caracteres: letras minúsculas, números e _" placeholder="ex.: ana_escreve">
+    </label>
+    <label>Nome
+      <input name="nome" required maxlength="40" autocomplete="off" placeholder="ex.: Ana Silva">
+    </label>
+    <label>Bio (opcional)
+      <input name="bio" maxlength="160" autocomplete="off" placeholder="Uma frase sobre ti">
+    </label>
+    <fieldset class="avatares"><legend>Avatar</legend><div id="escolhaAvatar"></div></fieldset>
+    <p id="erroPerfil" class="erro" role="alert"></p>
+    <button type="submit">Criar e entrar</button>
+  </form>
+</dialog>
+
+<!-- Publicar -->
+<dialog id="dlgPublicar" aria-labelledby="tituloPublicar">
+  <form method="dialog" class="fechar"><button aria-label="Fechar">✕</button></form>
+  <h2 id="tituloPublicar">Nova publicação</h2>
+  <form id="formPublicar" class="form">
+    <fieldset class="tipos"><legend>Tipo</legend>
+      <label><input type="radio" name="tipo" value="post" checked> Post</label>
+      <label><input type="radio" name="tipo" value="conto"> Conto</label>
+      <label><input type="radio" name="tipo" value="curta"> Curta (vídeo)</label>
+    </fieldset>
+    <label id="campoTitulo" hidden>Título
+      <input name="titulo" maxlength="80" autocomplete="off">
+    </label>
+    <label id="campoTexto">Texto
+      <textarea name="texto" rows="5" maxlength="3000"></textarea>
+      <small id="contador" class="mut"></small>
+    </label>
+    <div id="camposCurta" hidden>
+      <label>Vídeo (MP4 ou WebM, até 15 MB)
+        <input type="file" name="video" accept="video/mp4,video/webm,video/quicktime">
+      </label>
+      <label>Ferramenta de IA usada
+        <input name="ferramenta" maxlength="60" autocomplete="off" placeholder="ex.: Sora, Veo, Runway, Pika…">
+      </label>
+      <label class="check">
+        <input type="checkbox" name="confirmaIA">
+        <span>Confirmo que este vídeo foi criado com IA e aceito que seja identificado como tal.</span>
+      </label>
+    </div>
+    <p id="erroPublicar" class="erro" role="alert"></p>
+    <button type="submit" id="btnEnviar">Publicar</button>
+  </form>
+</dialog>
+
+<script src="lib/sql-wasm-inline.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
