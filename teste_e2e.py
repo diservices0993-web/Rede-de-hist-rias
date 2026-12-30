@@ -1,7 +1,7 @@
 """Teste de ponta a ponta (Playwright). Correr: pip install playwright && playwright install chromium && python tests/teste_e2e.py"""
 from playwright.sync_api import sync_playwright
 import os, sys, tempfile, pathlib
-RAIZ = pathlib.Path(__file__).resolve().parent.parent
+RAIZ = pathlib.Path(__file__).resolve().parent
 URL = os.environ.get("REDE_URL") or (RAIZ / "index.html").as_uri()
 erros, res = [], []
 def ok(nome, cond, extra=""):
@@ -107,7 +107,7 @@ with sync_playwright() as p:
     ok("'Ler mais' expande o conto", "clamp" not in (primeiro.locator(".texto").get_attribute("class") or "") and primeiro.locator("text=Ler menos").count() == 1)
 
     # Publicar vídeo: regras de IA
-    clip = str(RAIZ / "videos" / "tunel-neon.webm")
+    clip = str(RAIZ / "tunel-neon.webm")
     pg.click("#btnPublicar"); pg.check("input[value=curta]")
     ok("campos de vídeo/IA aparecem para curtas", pg.locator("#camposCurta").is_visible())
     pg.fill("[name=titulo]", "Minha curta"); pg.set_input_files("[name=video]", clip); pg.fill("[name=ferramenta]", "Veo")

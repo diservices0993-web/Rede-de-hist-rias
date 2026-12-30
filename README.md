@@ -4,7 +4,7 @@ Rede social ao estilo Instagram para **contos, curtas e posts**, com perfis, gos
 
 | Feed | Curta com selo de IA | Conto e comentários | Perfil | Publicar |
 |---|---|---|---|---|
-| ![Feed](imagens/feed.png) | ![Curta](imagens/curta-ia.png) | ![Conto](imagens/conto-comentarios.png) | ![Perfil](imagens/perfil.png) | ![Publicar](imagens/publicar-curta.png) |
+| ![Feed](feed.png) | ![Curta](curta-ia.png) | ![Conto](conto-comentarios.png) | ![Perfil](perfil.png) | ![Publicar](publicar-curta.png) |
 
 > Todos os perfis, contos e posts de demonstração são fictícios.
 
@@ -27,14 +27,14 @@ Rede social ao estilo Instagram para **contos, curtas e posts**, com perfis, gos
   ```
 
 ## Sobre os vídeos de demonstração
-Os 4 clipes incluídos (`videos/`) são animações abstratas geradas por **código escrito por uma IA**; não foram produzidos por um modelo de geração de vídeo. Por isso a ferramenta indicada é "Animação gerada por código escrito com IA". Para publicares vídeos de um modelo de IA a sério (Sora, Veo, Runway…), usa o botão **＋ Publicar → Curta**.
+Os 4 clipes incluídos (ficheiros `.mp4` e `.webm`) são animações abstratas geradas por **código escrito por uma IA**; não foram produzidos por um modelo de geração de vídeo. Por isso a ferramenta indicada é "Animação gerada por código escrito com IA". Para publicares vídeos de um modelo de IA a sério (Sora, Veo, Runway…), usa o botão **＋ Publicar → Curta**.
 
 ## Tecnologias
 - **HTML, CSS e JavaScript** puros, sem frameworks nem passo de compilação
-- **SQL (SQLite)** através do [sql.js](https://github.com/sql-js/sql.js) (SQLite compilado para WebAssembly, licença MIT), incluído em `lib/`
+- **SQL (SQLite)** através do [sql.js](https://github.com/sql-js/sql.js) (SQLite compilado para WebAssembly, licença MIT), incluído em `sql-wasm-inline.js`
 - A base de dados é guardada no `localStorage`; os vídeos enviados, no `IndexedDB`
 
-## Modelo de dados (`js/db.js`)
+## Modelo de dados (`db.js`)
 ```
 utilizadores ──< publicacoes ──< gostos >── utilizadores
       │               └────────< comentarios >── utilizadores
@@ -48,10 +48,10 @@ Abre o ficheiro `index.html` no browser (duplo clique). Não precisa de servidor
 Se preferires um servidor local: `python -m http.server` e abre http://localhost:8000.
 
 ## Testes
-`tests/teste_e2e.py` abre a aplicação num browser real (Playwright) e verifica 57 pontos: feed, vídeos e selos de IA, reprodução, gostos, comentários, filtros, perfis, seguir, publicar post/conto/curta, limite de tamanho, proteção contra HTML injetado, persistência após recarregar, regras da base de dados e cascata de apagamentos.
+`teste_e2e.py` abre a aplicação num browser real (Playwright) e verifica 57 pontos: feed, vídeos e selos de IA, reprodução, gostos, comentários, filtros, perfis, seguir, publicar post/conto/curta, limite de tamanho, proteção contra HTML injetado, persistência após recarregar, regras da base de dados e cascata de apagamentos.
 ```bash
 pip install playwright && playwright install chromium
-python tests/teste_e2e.py
+python teste_e2e.py
 ```
 
 ## Limitações (de propósito, por ser um projeto sem servidor)
